@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Game đoán số</title>
+</head>
+<body>
+    <button onclick="game()">Chơi</button>
+
+    <script>
+        function game(){
+let somin = parseInt(prompt("Nhập giá trị nhỏ nhất của bạn:"));
+let somax = parseInt(prompt("Nhập giá trị lơn nhất của bạn:"));
+
+if (isNaN(somin) || isNaN(somax) || somin>=somax) {
+    alert("Giá trị nhập không hợp lệ!");
+    return;
+}
+let songaunhien = Math.floor(Math.random() * (somax - somin + 1) + somin );
+let solandoan = 0;
+let doandung = false;
+// 3. Cho người dùng đoán tối đa 3 lần
+ while (solandoan < 3 && !doandung) {
+     let dudoan = parseInt(prompt(`Lần ${solandoan + 1}: Nhập số bạn đoán:`));
+
+     if (isNaN(dudoan)) {
+         alert("Vui lòng nhập một số!");
+         continue;
+     }
+
+     solandoan++;
+
+     if (dudoan === songaunhien) {
+         alert(" Chúc mừng! Bạn đã đoán đúng!");
+         doandung = true;
+     } else if (dudoan > songaunhien) {
+         alert("Số bạn đoán LỚN hơn số bí mật.");
+     } else {
+         alert("Số bạn đoán NHỎ hơn số bí mật.");
+     }
+ }
+ // 4. Nếu hết lượt mà chưa đúng
+            if (!doandung) {
+                alert(`😢 Bạn đã hết lượt! Số bí mật là: ${songaunhien}`);
+            }
+        }
+
+    </script>
+</body>
+</html>
